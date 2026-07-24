@@ -1,0 +1,47 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Flock Energy - Urja Meter Ops API",
+    "version": "1.0.0",
+    "description": "Clean REST API wrapper around the legacy Urja portal"
+  },
+  "paths": {
+    "/api/v1/meters/{meter_id}": {
+      "get": {
+        "summary": "Get meter details",
+        "parameters": [
+          {
+            "name": "meter_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Meter details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeterResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MeterResponse": {
+        "type": "object",
+        "properties": {
+          "meter_id": { "type": "string" },
+          "serial_number": { "type": "string" },
+          "status": { "type": "string" }
+        }
+      }
+    }
+  }
+}
